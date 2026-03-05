@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Admin login – AISHAI Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="admin-login">
+    <div class="admin-login-card">
+      <h1>Admin login</h1>
+      <form method="post" action="/admin/login" class="admin-login-form">
+        <label for="username">Username</label>
+        <input type="text" id="username" name="username" autocomplete="username" required>
+
+        <label for="password">Password</label>
+        <input type="password" id="password" name="password" autocomplete="current-password" required>
+
+        <p class="msg error" id="loginError" style="display:none;">Invalid username or password.</p>
+
+        <button type="submit" class="btn admin-login-btn">Sign in</button>
+      </form>
+    </div>
+  </div>
+  <script>
+    (function() {
+      const params = new URLSearchParams(window.location.search);
+      if (params.get('error')) {
+        const el = document.getElementById('loginError');
+        if (el) el.style.display = 'block';
+      }
+    }());
+  </script>
+</body>
+</html>
+

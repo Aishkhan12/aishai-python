@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Train – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h1>Admin</h1>
+      <nav>
+        <a href="/">← Website</a>
+        <a href="/admin/feedback">Feedback</a>
+        <a href="/admin/train" class="active">Train</a>
+        <a href="/admin/logout">Logout</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <h2>Train (add documents)</h2>
+      <div class="admin-card">
+        <h3>Add documents to knowledge base</h3>
+        <label>Documents (one per line or paste paragraph)</label>
+        <textarea id="trainDocs" placeholder="Paste text or one document per line..."></textarea>
+        <label>Metadata source (optional)</label>
+        <input type="text" id="trainSource" placeholder="e.g. handbook">
+        <button type="button" class="btn" id="trainBtn">Train</button>
+        <p class="msg" id="trainMsg"></p>
+      </div>
+      <div class="admin-card">
+        <h3>Upload files</h3>
+        <p class="muted" style="font-size:0.85rem; margin-bottom:0.75rem;">Supported: .txt, .md, .pdf</p>
+        <label>Select files</label>
+        <input type="file" id="trainFiles" accept=".txt,.md,.pdf" multiple>
+        <label>Metadata source (optional)</label>
+        <input type="text" id="trainUploadSource" placeholder="e.g. handbook">
+        <button type="button" class="btn" id="trainUploadBtn">Upload and train</button>
+        <p class="msg" id="trainUploadMsg"></p>
+      </div>
+      <div class="admin-card">
+        <h3>Stored documents</h3>
+        <p class="msg" id="documentsMsg"></p>
+        <button type="button" class="btn" id="getDocumentsBtn">Get documents</button>
+        <div id="documentsList" class="documents-list"></div>
+      </div>
+    </main>
+  </div>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

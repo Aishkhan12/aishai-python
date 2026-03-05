@@ -1,0 +1,39 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Feedback – Admin</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body>
+  <div class="admin-layout">
+    <aside class="admin-sidebar">
+      <h1>Admin</h1>
+      <nav>
+        <a href="/">← Website</a>
+        <a href="/admin/feedback" class="active">Feedback</a>
+        <a href="/admin/train">Train</a>
+        <a href="/admin/logout">Logout</a>
+      </nav>
+    </aside>
+    <main class="admin-main">
+      <h2>Feedback</h2>
+      <div class="admin-card">
+        <p class="msg" id="feedbackLoadMsg">Loading…</p>
+        <ul class="feedback-list" id="feedbackList"></ul>
+      </div>
+      <div class="admin-card admin-danger">
+        <h3>Danger zone</h3>
+        <p>This will clear <strong>all</strong> stored data: feedback, vector store documents, user memory and conversations.</p>
+        <button type="button" class="btn btn-danger" id="resetAllBtn">Clear all memory</button>
+        <p class="msg" id="resetAllMsg"></p>
+      </div>
+    </main>
+  </div>
+  <script src="/static/js/admin.js"></script>
+</body>
+</html>

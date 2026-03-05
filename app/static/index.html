@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AISHAI Chat</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/css/style.css">
+</head>
+<body class="chat-body">
+  <header class="chat-header">
+    <div class="chat-header-inner">
+      <span class="chat-logo">AISHAI Chat</span>
+      <nav class="chat-header-nav">
+        <a href="/admin/feedback">Admin</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="chat-main">
+    <div class="chat-shell">
+      <aside class="chat-sidebar-right">
+        <div class="chat-sidebar-header">
+          <h3>Old chats</h3>
+          <button type="button" class="chat-new-btn" id="newChatBtn">New</button>
+        </div>
+        <ul class="session-list" id="sessionList">
+          <!-- filled by JS -->
+        </ul>
+      </aside>
+
+      <div class="chat-main-column">
+        <div class="chat-messages" id="chatMessages">
+          <div class="chat-welcome" id="chatWelcome">
+            <h2>How can I help you today?</h2>
+            <p>Ask anything. Answers use the knowledge base and remember this conversation.</p>
+          </div>
+        </div>
+
+        <div class="chat-input-area">
+          <div class="chat-input-box">
+            <textarea id="chatInput" placeholder="Message AISHAI Chat…" rows="1"></textarea>
+            <button type="button" class="chat-send-btn" id="sendBtn" title="Send" aria-label="Send">
+              <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 2L11 13"/><path d="M22 2L15 22L11 13L2 9L22 2Z"/></svg>
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <div class="modal-overlay" id="rateModal" aria-hidden="true">
+    <div class="modal" role="dialog">
+      <button type="button" class="modal-close" id="closeRateModal" aria-label="Close">&times;</button>
+      <h3>Rate this answer</h3>
+      <div class="rating-stars" id="ratingStars">
+        <button type="button" data-r="1">1</button>
+        <button type="button" data-r="2">2</button>
+        <button type="button" data-r="3">3</button>
+        <button type="button" data-r="4">4</button>
+        <button type="button" data-r="5">5</button>
+      </div>
+      <textarea id="feedbackComment" placeholder="Optional comment"></textarea>
+      <button type="button" class="btn" id="submitFeedback">Submit</button>
+      <p class="msg" id="feedbackMsg"></p>
+    </div>
+  </div>
+
+  <script src="/static/js/app.js"></script>
+</body>
+</html>
