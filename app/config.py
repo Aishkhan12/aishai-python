@@ -1,5 +1,6 @@
 """Application configuration via environment variables."""
 
+import os
 from pathlib import Path
 from pydantic_settings import BaseSettings
 
@@ -18,7 +19,7 @@ class Settings(BaseSettings):
     port: int = 8000
 
     # Ollama
-    ollama_base_url: str = "http://localhost:11434"
+    ollama_base_url: str = os.getenv("RAG_OLLAMA_BASE_URL", "http://localhost:11434")
     ollama_model: str = "mistral"
 
     # Embeddings
