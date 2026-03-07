@@ -10,3 +10,13 @@ python -m venv .venv
 ```
 
 Then open `http://localhost:8000` in your browser to talk to **AISHAI**.
+
+```bash
+sudo nano /etc/systemd/system/aishai.service
+sudo systemctl daemon-reload
+sudo systemctl start aishai
+sudo systemctl enable aishai
+sudo systemctl status aishai
+```
+
+Then open `https://aishkhan.in` in your browser to talk to **AISHAI**.
